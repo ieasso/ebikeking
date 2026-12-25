@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111812" />
+    <meta name="description" content="广州电鸡王：骑上两轮电动车，冲进广州晚高峰！撞车撞人涨损失、躲开公交泥头车、拐入巷口甩开追来的街坊。" />
+    <title>广州电鸡王 · DIANJI RUSH GZ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ffd12a'/%3E%3Cpath d='M13 37h25l7-15h8v6h-4l-6 14H25v8h-6v-8h-6zm13-1a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm23 0a6 6 0 1 0 0 12 6 6 0 0 0 0-12z' fill='%23151b15'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="广州电鸡王 3D 游戏画面"></canvas>
+    <div id="scene-tint" aria-hidden="true"></div>
+    <div id="speed-lines" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <div id="beatdown" aria-hidden="true">
+      <div class="beatdown-vignette"></div>
+      <div class="beatdown-banner">
+        <span class="beatdown-fist">👊</span>
+        <div class="beatdown-copy">
+          <strong id="beatdown-title">被街坊按低暴打！</strong>
+          <small id="beatdown-sub">快啲甩身，仲差 3 次就埋单</small>
+        </div>
+        <div class="beatdown-pips" id="beatdown-pips"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div id="app">
+      <section id="landing-screen" class="screen landing-screen">
+        <header class="site-header">
+          <button class="brand-chip" id="btn-home-logo" aria-label="回到首页">
+            <span class="brand-mark">粤</span>
+            <span class="brand-copy">
+              <strong>广州电鸡王</strong>
+              <small>DIANJI RUSH · GZ</small>
+            </span>
+          </button>
+          <div class="header-tags" aria-hidden="true">
+            <span class="tag-hot">广州限定</span>
+          </div>
+          <nav class="site-nav" aria-label="主导航">
+            <button class="nav-btn" id="btn-guide">玩法</button>
+            <button class="nav-btn" id="btn-garage">改装</button>
+            <button class="nav-btn" id="btn-leaderboard">悬赏榜</button>
+            <button class="icon-btn" id="btn-settings" aria-label="设置" title="设置">⚙</button>
+          </nav>
+        </header>
+
+        <main class="landing-main">
+          <section class="hero-copy" aria-labelledby="game-title">
+            <div class="hero-kicker">
+              <span class="live-dot"></span>
+              <span>广州 · 17:30 · 晚高峰进行中</span>
+              <span class="weather">28°C 多云</span>
+            </div>
+
+            <div class="logo-lockup">
+              <div class="logo-flowers" aria-hidden="true">✿ ✦ ✿ ✦ ✿ ✦ ✿</div>
+              <h1 id="game-title" class="game-logo">
+                <span class="logo-gz">广州</span><span class="logo-dianji">电鸡王</span>
+              </h1>
+              <div class="logo-subline">
+                <span>DIANJI RUSH</span>
+                <i></i>
+                <span>GUANGZHOU</span>
+              </div>
+            </div>
+
+            <p class="hero-slogan">条条大路通北京路，<em>但今日归我。</em></p>
+            <p class="hero-desc">骑上两轮电鸡，冲进广州晚高峰。撞车撞人涨“广州损失”，躲开公交同泥头车，拐入巷口、再一脚电门甩开追嚟嘅街坊。</p>
+
+            <div class="cta-row">
+              <button class="btn-start" id="btn-start">
+                <span class="btn-start-icon">⚡</span>
+                <span class="btn-start-copy">
+                  <strong>骑电鸡，出发！</strong>
+                  <small>ENTER / 点击开始</small>
+                </span>
+                <span class="btn-start-arrow">→</span>
+              </button>
+              <div class="hero-best">
+                <span>个人最佳损失</span>
+                <strong id="landing-best-loss">¥0</strong>
+              </div>
+            </div>
+
+            <div class="stats-row" aria-label="个人数据">
+              <button class="mini-stat" id="landing-stat-runs">
+                <span>已出车</span>
+                <strong id="landing-runs">0 次</strong>
+              </button>
+              <button class="mini-stat" id="landing-stat-wallet">
+                <span>利是钱</span>
+                <strong id="landing-wallet">¥30</strong>
+              </button>
+              <button class="mini-stat mini-stat-accent" id="btn-garage-tile">
+                <span>电鸡改装</span>
+                <strong>入厂升级 →</strong>
+              </button>
+            </div>
+          </section>
+
+          <aside class="how-card glass-card" aria-label="快速玩法">
+            <div class="how-head">
+              <div>
+                <span class="section-kicker">4 秒上手</span>
+                <h2>点样玩？</h2>
+              </div>
+              <span class="how-badge">电门一扭，故事开始</span>
+            </div>
+            <div class="how-grid">
+              <div class="how-item">
+                <span class="how-icon icon-crash">💥</span>
+                <div><strong>撞车撞人涨损失</strong><small>连撞叠 Combo，计入“广州损失”</small></div>
+              </div>
+              <div class="how-item">
+                <span class="how-icon icon-bus">🚌</span>
+                <div><strong>远离公交、泥头车</strong><small>碰一下即刻收工，红圈就是警戒线</small></div>
+              </div>
+              <div class="how-item">
+                <span class="how-icon icon-crowd">🏃</span>
+                <div><strong>甩开广州街坊</strong><small>撞倒行人会惹街坊追，被按低暴打三次就“埋单”</small></div>
+              </div>
+              <div class="how-item">
+                <span class="how-icon icon-charge">⚡</span>
+                <div><strong>路边换电</strong><small>压过黄色换电区回血，电量低会变慢</small></div>
+              </div>
+            </div>
+            <div class="how-controls">
+              <span><kbd>W</kbd><kbd>↑</kbd> 电门</span>
+              <span><kbd>A</kbd><kbd>D</kbd> 转向</span>
+              <span><kbd>Space</kbd> 氮气</span>
+              <span><kbd>H</kbd> 喇叭</span>
+              <span><kbd>E</kbd> 大声公</span>
+              <span><kbd>C</kbd> 视角</span>
+            </div>
+          </aside>
+        </main>
+
+        <footer class="landing-footer">
+          <div class="footer-marquee" aria-label="游戏提示">
+            <span class="marquee-label">今日路况</span>
+            <div class="marquee-window">
+              <div class="marquee-track">
+                <span>北京路 · 人从众</span><i>✦</i>
+                <span>珠江新城 · 豪车出没</span><i>✦</i>
+                <span>海珠桥 · 泥头车注意</span><i>✦</i>
+                <span>上下九 · 街坊战斗力 +99</span><i>✦</i>
+                <span>北京路 · 人从众</span><i>✦</i>
+                <span>珠江新城 · 豪车出没</span><i>✦</i>
+                <span>海珠桥 · 泥头车注意</span><i>✦</i>
+                <span>上下九 · 街坊战斗力 +99</span><i>✦</i>
+              </div>
+            </div>
+          </div>
+          <p class="footer-note">纯属虚构的街机娱乐 · 现实骑行请戴头盔、守交规、勿模仿游戏行为</p>
+        </footer>
+      </section>
+
+      <section id="hud" class="hud is-hidden" aria-label="游戏状态">
+        <div class="hud-top">
+          <div class="hud-location glass-chip">
+            <span class="hud-zone-dot"></span>
+            <div>
+              <small>广州 · 实时路线</small>
+              <strong id="hud-zone">北京路</strong>
+            </div>
+            <span class="hud-time" id="hud-time">17:30</span>
+          </div>
+
+          <div class="hud-loss-wrap">
+            <span class="hud-loss-label">广 州 损 失</span>
+            <div class="hud-loss-line">
+              <span class="hud-yen">¥</span>
+              <strong id="hud-loss">0</strong>
+              <span id="hud-combo" class="hud-combo">连撞 ×1</span>
+            </div>
+            <div class="hud-combo-track"><i id="hud-combo-fill"></i></div>
+          </div>
+
+          <div class="hud-actions">
+            <button class="hud-circle" id="btn-hud-mute" aria-label="开关声音">🔊</button>
+            <button class="hud-circle" id="btn-hud-camera" aria-label="切换视角">🎥</button>
+            <button class="hud-circle" id="btn-hud-pause" aria-label="暂停">Ⅱ</button>
+          </div>
+        </div>
+
+        <div class="hud-alert is-hidden" id="hud-alert" role="status">
+          <span id="hud-alert-icon">🚨</span>
+          <strong id="hud-alert-text">泥头车出没</strong>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="speed-card glass-chip">
+            <div class="speed-ring" id="speed-ring">
+              <div class="speed-ring-inner">
+                <strong id="hud-speed">0</strong>
+                <small>KM/H</small>
+              </div>
+            </div>
+            <div class="battery-block">
+              <div class="battery-label">
+                <span>电量</span><strong id="hud-battery-text">100%</strong>
+              </div>
+              <div class="battery-shell"><i id="hud-battery-fill"></i></div>
+              <div class="boost-label"><span>氮气</span><span id="hud-boost-state">READY</span></div>
+            </div>
+          </div>
+
+          <div class="route-chip glass-chip">
+            <span class="route-arrow" id="route-arrow">↑</span>
+            <div>
+              <small id="route-label">下一站 · 换电柜</small>
+              <strong id="route-distance">120 m</strong>
+            </div>
+            <div class="route-distance-block">
+              <small>行驶距离</small>
+              <strong id="hud-distance">0 m</strong>
+            </div>
+          </div>
+
+          <div class="hud-gadgets glass-chip">
+            <div class="gadget">
+              <span class="gadget-key">H</span>
+              <div><small>喇叭</small><strong>震慑前车</strong></div>
+            </div>
+            <button class="gadget gadget-bomb" id="btn-hud-bomb">
+              <span class="gadget-key">E</span>
+              <div><small>大声公</small><strong id="hud-bomb-count">剩余 ×3</strong></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="hud-crowd is-hidden" id="hud-crowd">
+          <span>街坊追击</span>
+          <div class="crowd-pips" id="hud-crowd-pips"><i></i><i></i><i></i></div>
+          <strong id="hud-crowd-text">甩开佢哋！</strong>
+        </div>
+
+        <div class="hud-desktop-help" id="hud-desktop-help">
+          <span><kbd>W</kbd> 电门</span><span><kbd>S</kbd> 刹车 / 倒车</span><span><kbd>A</kbd><kbd>D</kbd> 转向</span>
+          <span><kbd>Space</kbd> 氮气</span><span><kbd>H</kbd> 喇叭</span><span><kbd>C</kbd> 视角</span><span><kbd>P</kbd> 暂停</span>
+        </div>
+      </section>
+
+      <section id="touch-controls" class="touch-controls is-hidden" aria-label="触屏操作">
+        <div class="touch-left">
+          <button class="touch-btn touch-steer" data-action="left" aria-label="左转">◀</button>
+          <button class="touch-btn touch-steer" data-action="right" aria-label="右转">▶</button>
+        </div>
+        <div class="touch-right">
+          <button class="touch-btn touch-small" data-action="horn" aria-label="按喇叭">📣</button>
+          <button class="touch-btn touch-small" data-action="bomb" aria-label="使用大声公">📢</button>
+          <button class="touch-btn touch-brake" data-action="brake" aria-label="刹车 / 倒车">刹/倒</button>
+          <button class="touch-btn touch-gas" data-action="gas" aria-label="电门">电门</button>
+          <button class="touch-btn touch-boost" data-action="boost" aria-label="氮气加速">⚡<small>氮气</small></button>
+        </div>
+      </section>
+
+      <div id="float-layer" aria-live="polite"></div>
+      <div id="modal-root"></div>
+    </div>
+    <div id="toast-layer" aria-live="polite"></div>
+    <noscript>请启用 JavaScript 后游玩《广州电鸡王》。</noscript>
+  </body>
+</html>

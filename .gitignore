@@ -1,0 +1,9 @@
+node_modules/
+dist/
+screenshots/
+scripts/*.log
+scripts/*.pid
+*.local
+.DS_Store
+Thumbs.db
+.codex/

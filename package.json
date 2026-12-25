@@ -1,0 +1,22 @@
+{
+  "name": "dianji-rush-guangzhou",
+  "version": "1.0.0",
+  "description": "广州电鸡王 — 以广州街景为舞台的 3D 两轮电动车街机游戏",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
