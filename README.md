@@ -4,6 +4,10 @@
 
 > 纯属娱乐的虚构游戏，与现实中的任何品牌、地区事件和交通参与者无关。
 
+**在线试玩（GitHub Pages）**：<https://ieasso.github.io/ebikeking/>
+
+[![Deploy to GitHub Pages](https://github.com/ieasso/ebikeking/actions/workflows/deploy.yml/badge.svg)](https://github.com/ieasso/ebikeking/actions/workflows/deploy.yml)
+
 ## 游戏特色
 
 - **无限循环广州街景**：北京路骑楼、天河 CBD、上下九、沙面、琶洲、小蛮腰远景等 8 个广州区域轮番登场。
@@ -104,6 +108,14 @@ dianji-rush-save-v1
 ```
 
 存档包含玩家名、钱包、升级等级、已解锁涂装、最佳成绩和本地排行榜。清理浏览器站点数据会重置进度。
+
+## 开源协议
+
+本项目采用 [MIT License](./LICENSE) 开源。
+
+## 自动部署
+
+推送到 `main` 分支后，GitHub Actions 会自动运行类型检查与构建，并把 `dist/` 发布到 GitHub Pages（工作流见 `.github/workflows/deploy.yml`）。线上地址：<https://ieasso.github.io/ebikeking/>。
 
 ## 现实骑行安全提示
 
